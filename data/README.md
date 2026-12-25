@@ -20,3 +20,9 @@
 - csr_gbs 和 csr_ai 仅用于普通 CSR 和 gather。按每个值 8 B、列号 4 B、每个行指针 4 B，并假设 x 和 y 各访问一遍，得到 12 × nnz + 20 × rows + 4 B。roof_gflops 取同线程下 Triad 中位数乘以该算术强度和 FMA 中位数的较小值。全部带宽为十进制 GB/s。以上是按有效字节数计算的参考值，未读取内存控制器计数器。
 
 原始矩阵由上游 BSD 3-Clause 代码和本实验确定性筛选代码现场生成，不含外部数据集。data/main 和 data/repeat 中均为本机产生的原始记录或其汇总。
+
+## 额外的批量测试
+
+[reuse.csv](reuse.csv) 是从同一份 HPCG 矩阵开始的总耗时记录，和 main、repeat 两组独立。96³、27 点、16 线程，每个批长预热 1 批并测 7 轮。跨行版本每批重建 CSR 和区间，输入向量不变。停表后才检查结果并释放内存。使用核心仓库 [0924e18](https://github.com/kris0717/hpcg/tree/0924e18/spmv) 和主测相同的编译参数。
+
+在同级目录放置两个仓库，进入核心仓库执行 `python spmv/batches.py ../spmv-notes/data/reuse.csv` 即可重算 [reuse_summary.csv](reuse_summary.csv)。total_ms 是一批的墙钟毫秒数。汇总中的 speedup 为上游与跨行版本的总耗时中位数之比，rows_faster 为同一批长下跨行版更快的轮数。
