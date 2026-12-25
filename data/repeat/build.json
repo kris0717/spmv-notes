@@ -1,0 +1,22 @@
+{
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-fopenmp",
+    "-mavx2",
+    "-mfma",
+    "-DHPCG_NO_MPI",
+    "-DHPCG_CONTIGUOUS_ARRAYS",
+    "-I../src",
+    "-static",
+    "-B../../_tools/mingw64/lib/gcc/x86_64-w64-mingw32/16.2.0/",
+    "-B../../_tools/mingw64/x86_64-w64-mingw32/lib/",
+    "-B../../_tools/mingw64/lib/"
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "omp": {}
+}
